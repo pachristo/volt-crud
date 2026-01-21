@@ -1,72 +1,7 @@
-<?php
-
-use App\Models\Post;
-use Livewire\Volt\Component;
-
-new class extends Component
-{
-    public ?Post $editing = null;
-
-    public string $title = '';
-    public string $body = '';
-    public $posts = [];
-
-    public function mount()
-    {
-        $this->loadPosts();
-    }
-
-    public function loadPosts()
-    {
-        $this->posts = Post::latest()->get();
-    }
-
-    public function create()
-    {
-        $this->reset(['editing', 'title', 'body']);
-    }
-
-    public function edit(Post $post)
-    {
-        $this->editing = $post;
-        $this->title = $post->title;
-        $this->body = $post->body;
-    }
-
-    public function save()
-    {
-        $this->validate([
-            'title' => 'required|min:3',
-            'body' => 'required|min:5',
-        ]);
-
-        if ($this->editing) {
-            $this->editing->update([
-                'title' => $this->title,
-                'body' => $this->body,
-            ]);
-        } else {
-            Post::create([
-                'title' => $this->title,
-                'body' => $this->body,
-            ]);
-        }
-
-        $this->dispatch('close-modal');
-        $this->reset();
-        $this->loadPosts();
-    }
-
-    public function delete(Post $post)
-    {
-        $post->delete();
-        $this->loadPosts();
-    }
-};
-?>
-
 <div x-data="{ open: false }" x-on:close-modal.window="open = false" class="max-w-4xl mx-auto p-6">
     <!-- Header -->
+
+    <x-hero title="Community Posts" subtitle="Share your thoughts with the world." />
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Posts</h1>
 

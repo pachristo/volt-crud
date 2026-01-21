@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Livewire\Volt\Volt;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,5 +10,4 @@ Route::get('/', function () {
 
 Route::get('/', fn() => redirect('/posts'));
 
-Route::view('/posts', 'livewire.posts.index')
-    ->name('posts.index');
+Route::get('/posts', \App\Livewire\Posts\Index::class)->name('posts.index');
